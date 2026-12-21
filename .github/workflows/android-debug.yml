@@ -1,0 +1,50 @@
+
+name: Photon Camera Debug APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: corretto
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK NDK CMake
+        run: |
+          sdkmanager "platforms;android-36"
+          sdkmanager "ndk;29.0.14206865"
+          sdkmanager "cmake;3.22.1"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v5
+
+      - name: Build Default Debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDefaultDebug \
+            --no-daemon \
+            --stacktrace \
+            --console=plain
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PhotonCamera-Default-Debug
+          path: app/build/outputs/apk/default/debug/*.apk
+          if-no-files-found: error
+          retention-days: 7

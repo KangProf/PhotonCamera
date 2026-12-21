@@ -2650,8 +2650,18 @@ private fun Controls(
                     onTap = onCaptureTap,
                     onLongPressStart = { viewModel.startContinuousCapture() },
                     onLongPressEnd = { viewModel.stopContinuousCapture() },
-                )
 
+// Pindahkan shutter ke posisi filter sebelah kanan
+                    modifier = Modifier
+                        .align(Alignment.CenterEnd)
+                        .padding(
+                            end = (
+                                filterEndInset +
+                                filterWidth / 2 -
+                                CameraControlsLayoutDefaults.CaptureButtonSize / 2
+                            ).coerceAtLeast(0.dp)
+                        )
+                    )
                 if (isRecording) {
                     // Both recording actions share the shutter's center and spacing.
                     Row(
@@ -2701,9 +2711,11 @@ private fun Controls(
                     onClick = onFilterClick,
                     enabled = !isProcessing,
                     modifier = Modifier
-                        .align(Alignment.CenterEnd)
-                        .padding(end = filterEndInset)
-                        .size(width = filterWidth, height = CameraControlsLayoutDefaults.SideButtonSize)
+                        .align(Alignment.Center)
+                        .size(
+                            width = filterWidth,
+                            height = CameraControlsLayoutDefaults.SideButtonSize
+                        )
                         .autoRotate()
                         .semantics { selected = isFilterPanelOpen },
                     shape = CircleShape

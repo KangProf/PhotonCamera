@@ -687,9 +687,7 @@ internal fun M3CaptureButton(
     // Base -45° places the twin Photon nodes on the top-right / bottom-left optical diagonal
     val orbitAngleDegrees = -45f + pressOrbitSweep +
         if (captureMode == CaptureMode.VIDEO && isVideoRecording && !isPaused) recordingOrbitRotation else 0f
-    val isPressed = remember {
-        mutableStateOf(false)
-    }
+    
     // Clean transparent breathing gap between the orbital ring and the pure circular core
     Box(
         modifier = modifier
@@ -801,10 +799,10 @@ internal fun M3CaptureButton(
                 .padding(centerPadding)
                 .fillMaxSize()
                 .graphicsLayer {
-                    shadowElevation = if (isPressed.value) 2.dp.toPx() else 14.dp.toPx()
+                    shadowElevation = if (isPressed) 2.dp.toPx() else 14.dp.toPx()
                     shape = RoundedCornerShape(centerCorner)
                     clip = false
-                    translationY = if (isPressed.value) 2.dp.toPx() else 0f
+                    translationY = if (isPressed) 2.dp.toPx() else 0f
                 }
                 .clip(RoundedCornerShape(centerCorner))
                 .background(

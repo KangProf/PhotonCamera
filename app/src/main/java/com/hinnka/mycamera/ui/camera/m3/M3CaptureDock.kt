@@ -801,10 +801,10 @@ internal fun M3CaptureButton(
                 .padding(centerPadding)
                 .fillMaxSize()
                 .graphicsLayer {
-                    shadowElevation = if (isPressed) 2.dp.toPx() else 14.dp.toPx()
+                    shadowElevation = if (isPressed.value) 2.dp.toPx() else 14.dp.toPx()
                     shape = RoundedCornerShape(centerCorner)
                     clip = false
-                    translationY = if (isPressed) 2.dp.toPx() else 0f
+                    translationY = if (isPressed.value) 2.dp.toPx() else 0f
                 }
                 .clip(RoundedCornerShape(centerCorner))
                 .background(

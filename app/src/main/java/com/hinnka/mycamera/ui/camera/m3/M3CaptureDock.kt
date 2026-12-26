@@ -799,10 +799,112 @@ internal fun M3CaptureButton(
             modifier = Modifier
                 .padding(centerPadding)
                 .fillMaxSize()
+                .graphicsLayer {
+                    shadowElevation = if (isPressed) 2.dp.toPx() else 14.dp.toPx()
+                    shape = RoundedCornerShape(centerCorner)
+                    clip = false
+                    translationY = if (isPressed) 2.dp.toPx() else 0f
+                }
                 .clip(RoundedCornerShape(centerCorner))
-                .background(innerColor),
+                .background(
+                    Brush.verticalGradient(
+                        colors = when {
+                            captureMode == CaptureMode.VIDEO -> listOf(
+                                Color(0xFFFF7770),
+                                Color(0xFFE53935),
+                                Color(0xFF8F1010)
+                            )
+                            else -> listOf(
+                                Color(0xFFFFF3C4),
+                                Color(0xFFFFD95C),
+                                Color(0xFFFFB817),
+                                Color(0xFFD98500),
+                                Color(0xFF8F4D00)
+                            )
+                        }
+                    )
+                )
+                .border(
+                    width = 2.dp,
+                    brush = Brush.verticalGradient(
+                        colors = listOf(
+                            Color(0xFFFFF9DE),
+                            Color(0xFFFFD77B),
+                            Color(0xFF9C5B08),
+                            Color(0xFF593000)
+                        )
+                    ),
+                    shape = RoundedCornerShape(centerCorner)
+                ),
             contentAlignment = Alignment.Center
         ) {
+    // Lapisan pantulan cahaya bagian atas
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .fillMaxHeight(0.48f)
+                    .background(
+                        Brush.verticalGradient(
+                            colors = listOf(
+                                Color.White.copy(alpha = 0.58f),
+                                Color(0xFFFFF3C4).copy(alpha = 0.20f),
+                                Color.Transparent
+                            )
+                        )
+                    )
+            )
+
+    // Garis refleksi metalik bagian atas
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(0.72f)
+                    .fillMaxHeight(0.10f)
+                    .align(Alignment.TopCenter)
+                    .padding(top = 2.dp)
+                    .clip(RoundedCornerShape(50))
+                    .background(
+                        Brush.horizontalGradient(
+                            colors = listOf(
+                                Color.Transparent,
+                                Color.White.copy(alpha = 0.75f),
+                                Color.White.copy(alpha = 0.25f),
+                                Color.Transparent
+                            )
+                        )
+                    )
+            )
+
+            // Bayangan dan gradasi bawah
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        Brush.verticalGradient(
+                            0.45f to Color.Transparent,
+                            0.75f to Color(0xFF8A4B00).copy(alpha = 0.10f),
+                            1f to Color(0xFF472500).copy(alpha = 0.48f)
+                        )
+                    )
+            )
+
+            // Lingkaran refleksi halus
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(3.dp)
+                    .border(
+                        width = 0.7.dp,
+                        brush = Brush.verticalGradient(
+                            colors = listOf(
+                                Color.White.copy(alpha = 0.75f),
+                                Color.Transparent,
+                                Color(0xFF603700).copy(alpha = 0.55f)
+                            )
+                        ),
+                        shape = RoundedCornerShape(centerCorner)
+                    )
+            )
+
             if (hasCustomImage) {
                 AsyncImage(
                     model = customImage,
@@ -814,6 +916,7 @@ internal fun M3CaptureButton(
                 )
             }
         }
+
 
         if (showMultipleExposureProgress) {
             CaptureProgressRing(
